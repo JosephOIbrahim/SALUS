@@ -1,170 +1,155 @@
-# SALUS — operator README
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/wordmark-dark.svg">
+    <img src="assets/readme/wordmark.svg" alt="SALUS" width="262">
+  </picture>
+</p>
 
-![gates](https://github.com/JosephOIbrahim/SALUS/actions/workflows/gates.yml/badge.svg)
+# A smoke detector for an AI agent's mind.
 
-**A smoke detector for a mind's condition.**
+SALUS watches how an agent is doing and brings back the right memories before anyone asks.
 
-Four gauges read from ops that already run. When one crosses its
-calibrated band, SALUS wakes a matched class of memories.
+<br>
 
-**Read-only. Deterministic. Replayable.**
+<a href="#01-try-it"><img src="assets/readme/run-the-check.svg" alt="Run the check" height="64"></a>
 
-Thesis: **Condition Wakes Memory** — the state is *measured, not reported*.
+<sub>v0.3.1 · Needs Python 3.13 or newer. Nothing else to install.</sub>
 
----
+<br>
 
-## The coffee-shop version
+| Go to | When you want to |
+|:---|:---|
+| **[01 Try it](#01-try-it)** | See it work in one command |
+| **[02 How it works](#02-how-it-works)** | Understand what it watches |
+| **[03 Use your agent](#03-use-your-agent)** | Point it at your own agent |
+| **[04 Troubleshooting](#04-troubleshooting)** | Fix a failed check |
+| **[05 Reference](#05-reference)** | Read the design and the license |
 
-Okay — you know that moment. You're deep in something, and your brain
-quietly goes *"hold on… why am I reading this?"* — and then, without
-you asking, it hands you exactly what you needed: the goal, the plan,
-the reason you sat down.
+<img src="assets/readme/section-1.svg" alt="Section 1 of 5" width="100%" height="80">
 
-Your brain did that off a **feeling**. Not a search. Nobody typed a
-query.
+## 01 Try it
 
-**That's SALUS.** Every memory system out there waits for a question,
-then matches words to words. SALUS never waits for a question. It sits
-next to a mind — an AI agent's, for now — and watches its vitals, the
-way a nurse watches monitors:
+**1. Get the code**
 
-- how **scattered** its attention is getting
-- how **stale** its beliefs are going
-- how much unfiled work is **piling up**
-
-Not interfering. Just watching.
-
-The moment a vital crosses the line it learned during calm — *ping* —
-the right memories surface on their own. Attention scattering? Here's
-your goal again. That's the whole trick: **the condition does the
-retrieving.**
-
-House rules: it can only *read*, never touch. It **proves** after
-every wake that nothing changed. And it can't spam — one nudge, then
-it waits.
-
-All of it deterministic to the byte — every wake replays identically,
-so you can scrub yesterday like footage.
-
----
-
-## Is it healthy? One command
-
-From the repo root (system Python ≥ 3.13, zero dependencies):
-
-```
-python verify\success_signature.py
+```bash
+git clone https://github.com/JosephOIbrahim/SALUS.git
+cd SALUS
 ```
 
-**Healthy =** five YES lines ending `5/5 — v1 SHIPPED`.
+<br>
 
-Anything else → the failing line *names the broken property*.
+**2. Run the check**
 
-```
-SALUS v0.3.1 — success signature — mission: clip_two
-  [1] dormant while entropy low ............. YES
-  [2] wake fires on the crossing ............ YES
-  [3] identical replay, run twice ........... YES
-  [4] no floor breached ..................... YES
-  [5] wake event visible as data ............ YES
-  5/5 — v1 SHIPPED
+```bash
+python verify/success_signature.py
 ```
 
----
+You should see five `YES` lines, then `5/5 — v1 SHIPPED`.
 
-## The path — one glance
+<br>
+
+**3. Watch a demo agent**
+
+```bash
+python examples/instrumented_agent.py
+```
+
+Its attention starts to scatter. SALUS notices at step 142 and brings back its goals.
+
+<img src="assets/readme/section-2.svg" alt="Section 2 of 5" width="100%" height="80">
+
+## 02 How it works
+
+You know the moment. You're deep in something and your brain asks, "Why am I reading this?" Then it hands you the goal you started with. **SALUS does that for an agent.**
+
+<br>
 
 ```mermaid
-flowchart LR
-    A["four locked ops<br>(run as-is)"] --> B["vitals readers<br>(no new op)"]
-    B --> C["setpoints<br>(calibrated + hysteresis)"]
-    C --> D["wake predicate<br>(deterministic)"]
-    D --> E["summon<br>(read-only)"]
-    R["floors rail — never evict · never mutate · t ≤ own now · authority declared"]
-    D -.enforced by.-> R
+flowchart TD
+    accTitle: How SALUS wakes a memory
+    accDescr: Your agent works. SALUS reads its vitals and compares them to calm levels. When one crosses the line, SALUS brings back matching memories, and your agent carries on.
+    A["Your agent<br/>works"] --> B["Vitals<br/>read"]
+    B --> C["Compared<br/>with calm"]
+    C --> D["Memories<br/>brought back"]
+    D --> E["Your agent<br/>carries on"]
+    classDef default fill:#CFCFCF,stroke:#0A0A0A,stroke-width:1.5px,color:#0A0A0A
+    classDef software fill:#FF7759,stroke:#0A0A0A,stroke-width:2.5px,color:#0A0A0A
+    class B,C,D software
+    linkStyle default stroke:#808080,stroke-width:2px
 ```
 
-**Why the wake never flaps** — each band is a two-state machine.
-It fires *exactly once* per crossing episode:
+<sub>Orange is SALUS. Gray is your agent.</sub>
 
-```mermaid
-stateDiagram-v2
-    [*] --> armed
-    armed --> disarmed: value crosses ENTER — wake fires once
-    disarmed --> armed: value exits past EXIT — re-arms
+<br>
+
+| When this happens | It means |
+|:---|:---|
+| **Attention scatters** | The agent is jumping between too many things |
+| **Beliefs go stale** | Something it relies on hasn't been checked in a while |
+| **Work piles up** | Memories are arriving faster than they are filed |
+
+<br>
+
+**It only reads.** After every wake, it proves that nothing in memory changed.
+
+**It doesn't nag.** One nudge per episode, then it waits for things to settle.
+
+**It replays exactly.** The same log gives the same result, byte for byte.
+
+<img src="assets/readme/section-3.svg" alt="Section 3 of 5" width="100%" height="80">
+
+## 03 Use your agent
+
+Your agent writes a log of what it does with its memory. SALUS reads that log.
+
+<br>
+
+**1.** Write the log in the **[wire format](docs/WIRE_FORMAT.md)**. The [demo agent](examples/instrumented_agent.py) shows how.
+
+**2.** Check it:
+
+```bash
+python tools/validate_log.py path/to/your-log.jsonl
 ```
 
----
+**3.** Run a mission. Start from one of the two in `harness/missions/`:
 
-## All commands
-
-```
-python verify\success_signature.py                        # THE gate
-python -m unittest discover -s tests                      # parts check (86)
-python verify\determinism.py                              # replay identity, cross-process
-python verify\adapter_equivalence.py                      # wire-format seam faithful
-python harness\runner.py harness\missions\clip_two.json   # mission: R1 entropy
-python harness\runner.py harness\missions\clip_three.json # mission: R2 + R3
-python tools\make_clip_three.py                           # regenerate clip_three's log
-python tools\validate_log.py <log>                        # pre-flight an ops log
-python examples\instrumented_agent.py                     # end-to-end demo, agent -> wake
-ruff check .                                              # lint (CI pins 0.15.10)
+```bash
+python harness/runner.py harness/missions/clip_three.json
 ```
 
-**Zero dependencies.** System Python ≥ 3.13, run from repo root.
-CI runs lint + all three gates + both missions on every push.
+<br>
 
-**Two missions.** `clip_two` drives the seeded synthetic world, where
-scattering attention crosses the entropy band (R1). `clip_three`
-replays an authored ops log where attention stays flat and the two
-quiet channels do the work instead — a forgotten belief decaying past
-the staleness band (R2, tick 136), then unfiled deposits piling past
-consolidation capacity (R3, tick 193). Its log is a committed fixture;
-`tools\make_clip_three.py` regenerates it byte for byte.
+Results go in `harness/runs/`. You can delete them, because every run can be repeated.
 
----
+<img src="assets/readme/section-4.svg" alt="Section 4 of 5" width="100%" height="80">
 
-## Evidence
+## 04 Troubleshooting
 
-```
-harness\runs\LATEST.txt        name of newest run folder
-harness\runs\<name>_<stamp>\   vitals.jsonl · events.jsonl · verdict.json
-```
+| What you see | What to do |
+|:---|:---|
+| **`ModuleNotFoundError: salus`** | Run the command from the top folder of the repo |
+| **`NO` on line 2** | The trigger level is too high. Check `entropy_min_band` and `scattered_start` in the mission file |
+| **`NO` on line 3** | Something random got in, such as a clock or a new package. See [the design rules](DESIGN.md) |
 
-**Run folders are disposable** — they regenerate, byte-identical.
+<br>
 
----
+**[Report a problem](https://github.com/JosephOIbrahim/SALUS/issues)**
 
-## When it breaks
+<img src="assets/readme/section-5.svg" alt="Section 5 of 5" width="100%" height="80">
 
-- **NO on [3] replay** → nondeterminism got in — wall clock, unsorted
-  iteration, a new dependency. Doctrine list: `DESIGN.md`. Diff against
-  last green.
+## 05 Reference
 
-- **`ModuleNotFoundError: salus`** → wrong folder. Everything runs from
-  the repo root.
+| Page | What it holds |
+|:---|:---|
+| **[Full guide](docs/guide.md)** | Every command, diagram and folder |
+| **[Case study](docs/CASE_STUDY.md)** | One wake in a real session |
+| **[Blueprint](BLUEPRINT.md)** | The source of truth for the design |
+| **[Operator card](OPERATOR_CARD.md)** | One page for running it |
+| **[Changelog](CHANGELOG.md)** | What changed in each version |
 
-- **NO on [2], zero wakes** → calibration band swallowed the crossing.
-  Check `entropy_min_band` / `scattered_start` in the mission JSON.
+<br>
 
----
+### License
 
-## Touch map
-
-| Zone | Paths |
-|---|---|
-| **Edit freely** | `harness\missions\*.json` · `tests\` |
-| **Regenerate, never hand-edit** | `harness\missions\logs\*.ops.jsonl` — fixtures from `tools\make_*.py` |
-| **Handle with care** | `src\salus\wake\` — floors + doctrine live there |
-| **Read first** | `BLUEPRINT.md` (source of truth) · `DESIGN.md` · `NOTICE.md` |
-
-**The story:** `docs\CASE_STUDY.md` — what a wake looks like in a real
-session, with the shipped numbers.
-
-**The wire:** `docs\WIRE_FORMAT.md` — the ops-log format an external
-agent writes so SALUS can watch it.
-
-**History:** `CHANGELOG.md` · **Decisions:** `docs\decisions\ADR-*.md`
-
-**MIT licensed** — see `LICENSE` and `NOTICE.md`. Issues and
-discussion welcome.
+[MIT](LICENSE). See also the [notice](NOTICE.md).
