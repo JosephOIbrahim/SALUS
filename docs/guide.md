@@ -60,7 +60,7 @@ so you can scrub yesterday like footage.
 From the repo root (system Python ≥ 3.13, zero dependencies):
 
 ```
-python verify\success_signature.py
+python verify/success_signature.py
 ```
 
 **Healthy =** five YES lines ending `5/5 — v1 SHIPPED`.
@@ -106,15 +106,15 @@ stateDiagram-v2
 ## All commands
 
 ```
-python verify\success_signature.py                        # THE gate
+python verify/success_signature.py                        # THE gate
 python -m unittest discover -s tests                      # parts check (86)
-python verify\determinism.py                              # replay identity, cross-process
-python verify\adapter_equivalence.py                      # wire-format seam faithful
-python harness\runner.py harness\missions\clip_two.json   # mission: R1 entropy
-python harness\runner.py harness\missions\clip_three.json # mission: R2 + R3
-python tools\make_clip_three.py                           # regenerate clip_three's log
-python tools\validate_log.py <log>                        # pre-flight an ops log
-python examples\instrumented_agent.py                     # end-to-end demo, agent -> wake
+python verify/determinism.py                              # replay identity, cross-process
+python verify/adapter_equivalence.py                      # wire-format seam faithful
+python harness/runner.py harness/missions/clip_two.json   # mission: R1 entropy
+python harness/runner.py harness/missions/clip_three.json # mission: R2 + R3
+python tools/make_clip_three.py                           # regenerate clip_three's log
+python tools/validate_log.py <log>                        # pre-flight an ops log
+python examples/instrumented_agent.py                     # end-to-end demo, agent -> wake
 ruff check .                                              # lint (CI pins 0.15.10)
 ```
 
@@ -127,15 +127,15 @@ replays an authored ops log where attention stays flat and the two
 quiet channels do the work instead — a forgotten belief decaying past
 the staleness band (R2, tick 136), then unfiled deposits piling past
 consolidation capacity (R3, tick 193). Its log is a committed fixture;
-`tools\make_clip_three.py` regenerates it byte for byte.
+`tools/make_clip_three.py` regenerates it byte for byte.
 
 ---
 
 ## Evidence
 
 ```
-harness\runs\LATEST.txt        name of newest run folder
-harness\runs\<name>_<stamp>\   vitals.jsonl · events.jsonl · verdict.json
+harness/runs/LATEST.txt        name of newest run folder
+harness/runs/<name>_<stamp>/   vitals.jsonl · events.jsonl · verdict.json
 ```
 
 **Run folders are disposable** — they regenerate, byte-identical.
@@ -160,9 +160,9 @@ harness\runs\<name>_<stamp>\   vitals.jsonl · events.jsonl · verdict.json
 
 | Zone | Paths |
 |---|---|
-| **Edit freely** | `harness\missions\*.json` · `tests\` |
-| **Regenerate, never hand-edit** | `harness\missions\logs\*.ops.jsonl` — fixtures from `tools\make_*.py` |
-| **Handle with care** | `src\salus\wake\` — floors + doctrine live there |
+| **Edit freely** | `harness/missions/*.json` · `tests/` |
+| **Regenerate, never hand-edit** | `harness/missions/logs/*.ops.jsonl` — fixtures from `tools/make_*.py` |
+| **Handle with care** | `src/salus/wake/` — floors + doctrine live there |
 | **Read first** | `BLUEPRINT.md` (source of truth) · `DESIGN.md` · `NOTICE.md` |
 
 **The story:** `docs\CASE_STUDY.md` — what a wake looks like in a real
@@ -171,7 +171,7 @@ session, with the shipped numbers.
 **The wire:** `docs\WIRE_FORMAT.md` — the ops-log format an external
 agent writes so SALUS can watch it.
 
-**History:** `CHANGELOG.md` · **Decisions:** `docs\decisions\ADR-*.md`
+**History:** `CHANGELOG.md` · **Decisions:** `docs/decisions/ADR-*.md`
 
 **MIT licensed** — see `LICENSE` and `NOTICE.md`. Issues and
 discussion welcome.

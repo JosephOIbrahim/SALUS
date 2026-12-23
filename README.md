@@ -54,7 +54,7 @@ You should see five `YES` lines, then `5/5 — v1 SHIPPED`.
 python examples/instrumented_agent.py
 ```
 
-Its attention starts to scatter. SALUS notices at step 142 and brings back its goals.
+Its attention starts to scatter. SALUS notices at step 142 and calls for its goals.
 
 <img src="assets/readme/section-2.svg" alt="Section 2 of 5" width="100%" height="80">
 
@@ -112,7 +112,7 @@ Your agent writes a log of what it does with its memory. SALUS reads that log.
 python tools/validate_log.py path/to/your-log.jsonl
 ```
 
-**3.** Run a mission. Start from one of the two in `harness/missions/`:
+**3.** Run a mission. Start from one of the two in `harness/missions/`. To use your own log, copy one and change its `ops_log` and limits:
 
 ```bash
 python harness/runner.py harness/missions/clip_three.json
@@ -129,7 +129,7 @@ Results go in `harness/runs/`. You can delete them, because every run can be rep
 | What you see | What to do |
 |:---|:---|
 | **`ModuleNotFoundError: salus`** | Run the command from the top folder of the repo |
-| **`NO` on line 2** | The trigger level is too high. Check `entropy_min_band` and `scattered_start` in the mission file |
+| **`NO` on line 2** | Read the wake count it prints. No wake means the trigger is too high, and too many or too early means it is too low. Check `entropy_min_band` and `scattered_start` in the mission file |
 | **`NO` on line 3** | Something random got in, such as a clock or a new package. See [the design rules](DESIGN.md) |
 
 <br>
@@ -152,4 +152,4 @@ Results go in `harness/runs/`. You can delete them, because every run can be rep
 
 ### License
 
-[MIT](LICENSE). See also the [notice](NOTICE.md).
+[MIT](LICENSE). Parts of this relate to pending patent filings. See the [notice](NOTICE.md).
