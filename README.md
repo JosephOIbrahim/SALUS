@@ -152,4 +152,4 @@ Results go in `harness/runs/`. You can delete them, because every run can be rep
 
 ### License
 
-[MIT](LICENSE). Parts of this relate to pending patent filings. See the [notice](NOTICE.md).
+**[Apache 2.0](LICENSE).** Patent applications are pending on parts of this work. Section 3 of the license is the patent license you get with this code, on the terms written there. See also the [notice](NOTICE.md).

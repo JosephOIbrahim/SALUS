@@ -1,5 +1,13 @@
 # CHANGELOG — SALUS
 
+## Unreleased — license
+
+No engine changes; evidence hashes unchanged.
+
+- **License:** Apache 2.0, replacing MIT. This reverses the 0.2.1 choice:
+  users now get the patent license in section 3 of Apache 2.0. Copies
+  already received under MIT keep that license.
+
 ## 0.3.1 — 2026-08-15 (mission coverage — clip_three)
 
 No engine changes; clip_two evidence hashes UNCHANGED (result hash

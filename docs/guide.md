@@ -173,5 +173,5 @@ agent writes so SALUS can watch it.
 
 **History:** `CHANGELOG.md` · **Decisions:** `docs/decisions/ADR-*.md`
 
-**MIT licensed** — see `LICENSE` and `NOTICE.md`. Issues and
+**Apache 2.0 licensed** — see `LICENSE` and `NOTICE.md`. Issues and
 discussion welcome.
